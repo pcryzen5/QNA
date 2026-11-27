@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Feedback & Product Experience Survey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="page-background">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <main class="form-container">
+    <!-- Header -->
+    <header class="form-header">
+      <div class="badge">
+        <span class="coffee-icon">☕</span> Early Tasting & Concept Survey
+      </div>
+      <h1 class="brand-title">Help Us Perfect Single Serve</h1>
+      <p class="brand-subtitle">
+        Your honest feedback shapes our recipe, packaging, and next launch. Takes only 2–3 minutes.
+      </p>
+    </header>
+
+    <!-- Progress Tracker -->
+
+    <!-- The Form -->
+    <form id="coffeeSurveyForm" novalidate>
+
+      <!-- ================= STEP 1: TASTE & EXPERIENCE ================= -->
+      <section class="form-step active" data-step="1">
+        <div class="step-header">
+          <span class="step-num-pill">Section 1</span>
+          <h2>The First Sip & Experience</h2>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card" id="q1-group">
+          <label class="question-title">
+            <span class="q-number">1</span> Did you like the coffee? <span class="required">*</span>
+          </label>
+          <div class="choice-grid emoji-grid">
+            <label class="choice-card emoji-card">
+              <input type="radio" name="liked_coffee" value="Loved it" required>
+              <span class="card-content">
+                <span class="emoji">😍</span>
+                <span class="label">Loved it</span>
+              </span>
+            </label>
+            <label class="choice-card emoji-card">
+              <input type="radio" name="liked_coffee" value="It was good" required>
+              <span class="card-content">
+                <span class="emoji">😋</span>
+                <span class="label">It was good</span>
+              </span>
+            </label>
+            <label class="choice-card emoji-card">
+              <input type="radio" name="liked_coffee" value="Average / Just okay" required>
+              <span class="card-content">
+                <span class="emoji">😐</span>
+                <span class="label">Just okay</span>
+              </span>
+            </label>
+            <label class="choice-card emoji-card">
+              <input type="radio" name="liked_coffee" value="Didn't like it" required>
+              <span class="card-content">
+                <span class="emoji">😕</span>
+                <span class="label">Not for me</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+          <label for="q3" class="question-title">
+            <span class="q-number">2</span> What was the first thought or impression that came to your mind when you saw
+            or experienced this product?
+          </label>
+          <p class="question-hint">Think about the aroma, packaging visual, ease of opening, or taste profile.</p>
+          <textarea id="q3" name="first_impression" rows="3"
+            placeholder="e.g. Looked sleek and travel-friendly; smelled surprisingly fresh..."></textarea>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+          <label class="question-title">
+            <span class="q-number">3</span> On a scale of 1 to 10, how would you rate this product overall? <span
+              class="required">*</span>
+          </label>
+          <div class="rating-scale-container">
+            <div class="rating-numbers" id="rating10Group">
+              <!-- 1 to 10 scale -->
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="1"
+                  required><span>1</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="2"
+                  required><span>2</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="3"
+                  required><span>3</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="4"
+                  required><span>4</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="5"
+                  required><span>5</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="6"
+                  required><span>6</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="7"
+                  required><span>7</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="8"
+                  required><span>8</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="9"
+                  required><span>9</span></label>
+              <label class="rate-pill"><input type="radio" name="rating_1_to_10" value="10"
+                  required><span>10</span></label>
+            </div>
+            <div class="rating-labels">
+              <span>1 - Needs improvement</span>
+              <span>10 - Pure perfection</span>
+            </div>
+            <div id="selectedRatingBadge" class="selected-badge" style="display: none;">
+              Rated: <strong id="ratingValueText">10</strong>/10
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card">
+          <label class="question-title">
+            <span class="q-number">4</span> Does the product deliver on the promise it makes?
+          </label>
+          <p class="question-hint">Prompt: Quick, barista-quality, fresh single-serve coffee.</p>
+          <div class="choice-grid two-by-two">
+            <label class="choice-card">
+              <input type="radio" name="delivers_promise" value="Yes, completely!">
+              <span class="card-content">
+                <span class="tick-icon">✓</span>
+                <span class="label">Yes, completely!</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="delivers_promise" value="Mostly yes">
+              <span class="card-content">
+                <span class="tick-icon">✓</span>
+                <span class="label">Mostly yes</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="delivers_promise" value="Somewhat / Neutral">
+              <span class="card-content">
+                <span class="tick-icon">~</span>
+                <span class="label">Somewhat / Neutral</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="delivers_promise" value="No, fell short">
+              <span class="card-content">
+                <span class="tick-icon">✕</span>
+                <span class="label">No, fell short</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <div></div> <!-- Spacer -->
+          <button type="button" class="btn btn-primary next-step-btn" data-next="2">
+            Continue to Buying & Pricing <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 2: BUYING & PRICING ================= -->
+      <section class="form-step" data-step="2">
+        <div class="step-header">
+          <span class="step-num-pill">Section 2</span>
+          <h2>Purchase Intent & Pricing</h2>
+        </div>
+
+        <!-- Question 2 with Conditional Logic -->
+        <div class="question-card">
+          <label class="question-title">
+            <span class="q-number">5</span> Would you consider buying this product? <span class="required">*</span>
+          </label>
+          <div class="choice-grid segmented-grid">
+            <label class="choice-card">
+              <input type="radio" name="would_buy" value="Yes" required>
+              <span class="card-content">
+                <span class="radio-indicator"></span>
+                <span class="label">Yes, definitely</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="would_buy" value="Maybe">
+              <span class="card-content">
+                <span class="radio-indicator"></span>
+                <span class="label">Maybe / Under right conditions</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="would_buy" value="No">
+              <span class="card-content">
+                <span class="radio-indicator"></span>
+                <span class="label">No, probably not</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Dynamic Conditional Sub-question for Yes -->
+          <div id="buyYesCondition" class="conditional-sub-box" style="display: none;">
+            <label for="q2_yes_reason" class="sub-label">
+              🎉 What did you particularly like about the product that makes you want to buy it?
+            </label>
+            <textarea id="q2_yes_reason" name="buy_yes_reason" rows="2"
+              placeholder="e.g. Convenience in the morning, richness of taste, instant brewing..."></textarea>
+          </div>
+
+          <!-- Dynamic Conditional Sub-question for No -->
+          <div id="buyNoCondition" class="conditional-sub-box alert-sub-box" style="display: none;">
+            <label for="q2_no_reason" class="sub-label">
+              💡 What did you dislike, or what do you think could be improved?
+            </label>
+            <textarea id="q2_no_reason" name="buy_no_reason" rows="2"
+              placeholder="Tell us honestly — was it the bitterness, strength, format, or something else?"></textarea>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+          <label for="q4" class="question-title">
+            <span class="q-number">6</span> According to you, what should be the ideal price of this product?
+          </label>
+          <p class="question-hint">Enter your expected price per serve / cup, or pick a range below.</p>
+          <div class="price-input-wrapper">
+            <span class="currency-symbol">₹</span>
+            <input type="text" id="q4" name="ideal_price" placeholder="e.g. 40 per serve or 400 for a pack of 10">
+          </div>
+          <div class="quick-tags" id="priceTagSuggestions">
+            <span class="quick-tag-label">Quick select:</span>
+            <button type="button" class="tag-chip" data-val="₹30 - ₹40 per serve">₹30 - ₹40</button>
+            <button type="button" class="tag-chip" data-val="₹50 - ₹70 per serve">₹50 - ₹70</button>
+            <button type="button" class="tag-chip" data-val="₹80 - ₹100 per serve">₹80 - ₹100</button>
+            <button type="button" class="tag-chip" data-val="₹350 - ₹500 (pack of 10)">Pack of 10 (₹350–500)</button>
+          </div>
+        </div>
+
+        <!-- Question 7 with Conditional Logic (Same as Question 5) -->
+        <div class="question-card">
+          <label class="question-title">
+            <span class="q-number">7</span> Would you like to have this coffee while travelling? Why or why not?
+          </label>
+          <div class="choice-grid segmented-grid">
+            <label class="choice-card">
+              <input type="radio" name="travel_interest" value="Yes">
+              <span class="card-content">
+                <span class="label">✈️ Yes, absolutely</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="travel_interest" value="Maybe">
+              <span class="card-content">
+                <span class="label">🎒 Maybe / Depends</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="travel_interest" value="No">
+              <span class="card-content">
+                <span class="label">🏠 No, prefer home/cafe</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Dynamic Conditional Sub-question for Yes -->
+          <div id="travelYesCondition" class="conditional-sub-box" style="display: none;">
+            <label for="q7_yes_reason" class="sub-label">
+              ✈️ Why? What makes it great or convenient for travel?
+            </label>
+            <textarea id="q7_yes_reason" name="travel_yes_reason" rows="2"
+              placeholder="e.g. Easy to carry, fits in a backpack, quick brewing in hotel or on road trips..."></textarea>
+          </div>
+
+          <!-- Dynamic Conditional Sub-question for Maybe -->
+          <div id="travelMaybeCondition" class="conditional-sub-box" style="display: none;">
+            <label for="q7_maybe_reason" class="sub-label">
+              🎒 What does it depend on? What would make it travel-ready?
+            </label>
+            <textarea id="q7_maybe_reason" name="travel_maybe_reason" rows="2"
+              placeholder="e.g. Depends on hot water access, packaging durability, disposable cup inclusion..."></textarea>
+          </div>
+
+          <!-- Dynamic Conditional Sub-question for No -->
+          <div id="travelNoCondition" class="conditional-sub-box alert-sub-box" style="display: none;">
+            <label for="q7_no_reason" class="sub-label">
+              💡 Why not? What makes it inconvenient for travelling?
+            </label>
+            <textarea id="q7_no_reason" name="travel_no_reason" rows="2"
+              placeholder="e.g. Prefer cafe experience when traveling, need fresh milk, hot water hassle..."></textarea>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-secondary prev-step-btn" data-prev="1">
+            <span>←</span> Back
+          </button>
+          <button type="button" class="btn btn-primary next-step-btn" data-next="3">
+            Next: Flavours & Packaging <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 3: FLAVOURS & PACKAGING ================= -->
+      <section class="form-step" data-step="3">
+        <div class="step-header">
+          <span class="step-num-pill">Section 3</span>
+          <h2>Flavours & Packaging Ideas</h2>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+          <label class="question-title">
+            <span class="q-number">8</span> What different coffee variations or flavours do you think could be created
+            using this product?
+          </label>
+          <p class="question-hint">Tap any that sound delicious, or type your custom ideas below.</p>
+          <div class="tag-cloud-multiselect" id="flavourPills">
+            <label class="checkbox-pill"><input type="checkbox" name="flavour_tags"
+                value="Hazelnut"><span>Hazelnut</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="flavour_tags" value="French Vanilla"><span>French
+                Vanilla</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="flavour_tags" value="Dark Mocha"><span>Dark
+                Mocha</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="flavour_tags"
+                value="Caramel Macchiato"><span>Caramel Macchiato</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="flavour_tags" value="Cold Brew Style"><span>Cold
+                Brew Style</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="flavour_tags" value="Irish Cream"><span>Irish
+                Cream</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="flavour_tags"
+                value="Cinnamon Spice"><span>Cinnamon Spice</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="flavour_tags"
+                value="Classic South Indian Filter"><span>South Indian Filter</span></label>
+          </div>
+          <div style="margin-top: 12px;">
+            <input type="text" name="custom_flavour_ideas" class="text-input"
+              placeholder="Other flavour creations or blends you'd love to try...">
+          </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-card">
+          <label for="q9" class="question-title">
+            <span class="q-number">9</span> What do you think is the most unique or special thing about this product?
+          </label>
+          <textarea id="q9" name="unique_feature" rows="2"
+            placeholder="e.g. The packaging seal, quick brew without a machine, rich crema, portability..."></textarea>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question-card">
+          <label class="question-title">
+            <span class="q-number">10</span> Apart from coffee, what other products do you think could be created using
+            this packaging?
+          </label>
+          <p class="question-hint">We want to innovate beyond coffee — where else could this single-serve format shine?
+          </p>
+          <div class="tag-cloud-multiselect" id="packagingPills">
+            <label class="checkbox-pill"><input type="checkbox" name="packaging_other_products"
+                value="Artisanal Tea / Chai"><span>Artisanal Tea / Chai</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="packaging_other_products"
+                value="Pre-workout / Protein"><span>Pre-workout / Protein</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="packaging_other_products"
+                value="Hot Chocolate"><span>Hot Chocolate</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="packaging_other_products"
+                value="Instant Soups"><span>Instant Soups / Broth</span></label>
+            <label class="checkbox-pill"><input type="checkbox" name="packaging_other_products"
+                value="Electrolytes / Hydration"><span>Electrolytes / Hydration</span></label>
+          </div>
+          <div style="margin-top: 12px;">
+            <input type="text" name="packaging_other_ideas" class="text-input"
+              placeholder="Any other ideas (e.g. Cocktail mixers, health tonics)...">
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-secondary prev-step-btn" data-prev="2">
+            <span>←</span> Back
+          </button>
+          <button type="button" class="btn btn-primary next-step-btn" data-next="4">
+            Next: Early Access & Founder Notes <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 4: EXCLUSIVE ACCESS & FOUNDER FEEDBACK ================= -->
+      <section class="form-step" data-step="4">
+        <div class="step-header">
+          <span class="step-num-pill">Section 4</span>
+          <h2>Early Access & Founder Notes</h2>
+        </div>
+
+        <!-- Question 10 with Conditional Logic -->
+        <div class="question-card highlight-card">
+          <label class="question-title">
+            <span class="q-number">11</span> Would you like to be among the first 100 people to receive our actual
+            product packaging?
+          </label>
+          <p class="question-hint">Be the first VIP batch to test our final production units before public launch!</p>
+          <div class="choice-grid two-by-two">
+            <label class="choice-card">
+              <input type="radio" name="first_100_access" value="Yes">
+              <span class="card-content">
+                <span class="vip-icon">🎁</span>
+                <span class="label">Yes! Count me in</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="first_100_access" value="No">
+              <span class="card-content">
+                <span class="vip-icon">👋</span>
+                <span class="label">No, not right now</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- If Yes: contact info -->
+          <div id="first100Yes" class="conditional-sub-box success-sub-box" style="display: none;">
+            <label for="first100_contact" class="sub-label">
+              ✉️ Please share your Email address or Instagram handle:
+            </label>
+            <input type="text" id="first100_contact" name="first_100_contact" class="text-input"
+              placeholder="e.g. rahul@example.com or @rahul_coffee">
+          </div>
+
+          <!-- If No: interest feedback -->
+          <div id="first100No" class="conditional-sub-box" style="display: none;">
+            <label for="first100_reason" class="sub-label">
+              🤔 What would make you interested in being among the first 100 customers?
+            </label>
+            <input type="text" id="first100_reason" name="first_100_convince_reason" class="text-input"
+              placeholder="e.g. Free sample box, more flavours, discounts...">
+          </div>
+        </div>
+
+        <!-- Question 11 with Conditional Logic -->
+        <div class="question-card">
+          <label class="question-title">
+            <span class="q-number">12</span> Would you be interested in investing in this product or business?
+          </label>
+          <p class="question-hint">Whether as an angel investor, advisor, or strategic retail partner.</p>
+          <div class="choice-grid two-by-two">
+            <label class="choice-card">
+              <input type="radio" name="investor_interest" value="Yes">
+              <span class="card-content">
+                <span class="invest-icon">💼</span>
+                <span class="label">Yes, let's talk</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="investor_interest" value="No">
+              <span class="card-content">
+                <span class="invest-icon">☕</span>
+                <span class="label">Just here for the coffee</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- If Yes: Investor contact -->
+          <div id="investorYes" class="conditional-sub-box success-sub-box" style="display: none;">
+            <label for="investor_contact" class="sub-label">
+              🤝 Awesome! Please share your Email, Phone number, or LinkedIn / Instagram handle:
+            </label>
+            <input type="text" id="investor_contact" name="investor_contact" class="text-input"
+              placeholder="Email / Phone / LinkedIn profile">
+          </div>
+
+          <!-- If No: Improvements -->
+          <div id="investorNo" class="conditional-sub-box" style="display: none;">
+            <label for="investor_reason" class="sub-label">
+              📈 What changes or improvements would make you consider investing?
+            </label>
+            <input type="text" id="investor_reason" name="investor_feedback" class="text-input"
+              placeholder="e.g. Market size, price point, shelf life, eco-friendly certs...">
+          </div>
+        </div>
+
+        <!-- Question 13 -->
+        <div class="question-card founder-note-card">
+          <label for="q13" class="question-title">
+            <span class="q-number">13</span> Do you have any advice, suggestions, or feedback for us as founders?
+          </label>
+          <p class="question-hint">We are completely open to honest opinions, crazy ideas, and constructive criticism!
+          </p>
+          <textarea id="q13" name="founder_feedback" rows="4"
+            placeholder="Be as blunt and candid as you like — we value truth over compliments!"></textarea>
+        </div>
+
+        <!-- User Name (Optional but helpful for Sheets) -->
+        <div class="question-card">
+          <label for="respondent_name" class="question-title">
+            Your Name <span class="optional-badge">(Optional)</span>
+          </label>
+          <input type="text" id="respondent_name" name="respondent_name" class="text-input"
+            placeholder="e.g. Alex Sharma">
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-secondary prev-step-btn" data-prev="3">
+            <span>←</span> Back
+          </button>
+          <button type="submit" id="submitBtn" class="btn btn-submit">
+            <span class="btn-text">Submit My Feedback ☕</span>
+            <span class="spinner" style="display: none;"></span>
+          </button>
+        </div>
+      </section>
+
+    </form>
+
+    <footer class="form-footer">
+      <p>Crafted with care for coffee lovers. Data synced securely to Google Sheets.</p>
+    </footer>
+  </main>
+
+  <!-- Hidden iframe for silent, CORS-free Google Sheets submission -->
+  <iframe id="gscript_hidden_iframe" name="gscript_hidden_iframe" style="display: none;"></iframe>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

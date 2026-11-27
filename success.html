@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Response Received - Single Serve Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-background">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <main class="form-container">
+    <div class="status-screen">
+      <div class="success-icon-wrap">
+        <span class="success-icon">☕</span>
+      </div>
+      <h2>Freshly Brewed & Received!</h2>
+      <p class="success-message">
+        Thank you so much for taking the time to share your thoughts. Your feedback will directly influence our final product recipe, single-serve format, and launch packaging.
+      </p>
+
+      <div class="success-details" id="successDetails">
+        <div>✨ Your response has been synced with our founder team.</div>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <a href="index.html" class="btn btn-secondary" style="text-decoration: none;">
+          ← Submit Another Response
+        </a>
+      </div>
+    </div>
+
+    <footer class="form-footer">
+      <p>Crafted with care for coffee lovers. Single Serve Coffee Project.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Optionally display submission timestamp from localStorage
+    try {
+      const stored = JSON.parse(localStorage.getItem("coffee_survey_responses") || "[]");
+      if (stored.length > 0) {
+        const last = stored[stored.length - 1];
+        if (last && last.timestamp) {
+          document.getElementById("successDetails").innerHTML = `
+            <div><strong>Status:</strong> Successfully recorded at ${last.timestamp}</div>
+            <div style="margin-top: 4px; font-size: 0.82rem; color: #786b63;">Response logged under: <em>${last.respondent_name || "Coffee Lover"}</em></div>
+          `;
+        }
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  </script>
+</body>
+</html>
